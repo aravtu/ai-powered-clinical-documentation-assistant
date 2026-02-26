@@ -1,0 +1,22 @@
+{
+  "name": "ai-clinical-documentation-assistant",
+  "version": "1.0.0",
+  "description": "Automated documentation tool for healthcare providers to reduce manual workloads.",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject"
+  },
+  "dependencies": {
+    "@tensorflow/tfjs": "^3.6.0",
+    "axios": "^0.21.1",
+    "react": "^17.0.2",
+    "react-dom": "^17.0.2",
+    "react-scripts": "4.0.3"
+  },
+  "devDependencies": {
+    "webpack": "^5.0.0"
+  }
+}
