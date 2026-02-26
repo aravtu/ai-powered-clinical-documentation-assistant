@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Clinical Documentation Assistant</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f4f4f4;
+            color: #333;
+            font-family: Arial, sans-serif;
+        }
+        .header {
+            background-color: #007BFF;
+            color: white;
+            padding: 1rem 2rem;
+            text-align: center;
+        }
+        .main-feature {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 1rem 2rem;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+    <div class="header">
+        <h1>AI-Powered Clinical Documentation Assistant</h1>
+    </div>
+    <div class="main-feature flex-1 p-4">
+        <h2>Core Feature: Integration of AI in Ambient Scribing and SOAP Note Generation</h2>
+        <form id="docForm" class="mt-4">
+            <label for="patientName">Patient Name:</label>
+            <input type="text" id="patientName" name="patientName" required class="w-full p-2 mt-1 border rounded">
+            <button type="submit" class="bg-blue-500 text-white px-4 py-2 mt-3 rounded">Generate SOAP Note</button>
+        </form>
+        <div id="result" class="mt-4"></div>
+    </div>
+    <div class="footer">
+        &copy; 2023 AI-Powered Clinical Documentation Assistant. All rights reserved.
+    </div>
+
+    <script>
+        document.getElementById('docForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const patientName = document.getElementById('patientName').value;
+            try {
+                const response = await fetch('http://localhost:5000/generate-soap-note', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ patientName })
+                });
+                const data = await response.json();
+                document.getElementById('result').innerText = `SOAP Note: ${data.soapNote}`;
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('result').innerText = 'An error occurred while generating the SOAP note.';
+            }
+        });
+    </script>
+</body>
+</html>
